@@ -1,3 +1,4 @@
+import 'package:coin_live_tracker/fetures/weather/data/model/stream_matches.dart';
 import 'package:coin_live_tracker/fetures/weather/data/model/weather_response.dart';
 
 class CurrentWeatherEntity {
@@ -43,12 +44,38 @@ class CurrentWeatherEntity {
       units: CurrentWeatherUnitsEntity.fromModel(model.currentUnits),
     );
   }
+
   static List<CurrentWeatherEntity> fromModeList(
     List<CurrentWeatherResponse> models,
+    List<Map<String, dynamic>> cities,
   ) {
-    return models
-        .map((model) => CurrentWeatherEntity.fromModel(model))
-        .toList();
+    return List.generate(models.length, (index) {
+      return CurrentWeatherEntity.fromModel(models[index])
+          .copyWith(cityName: cities[index]['name'] as String);
+    });
+  }
+}
+
+class CurrentWeatherUnitsEntity {
+  final String temperature;
+  final String relativeHumidity;
+  final String apparentTemperature;
+  final String windSpeed;
+
+  CurrentWeatherUnitsEntity({
+    required this.temperature,
+    required this.relativeHumidity,
+    required this.apparentTemperature,
+    required this.windSpeed,
+  });
+
+  factory CurrentWeatherUnitsEntity.fromModel(CurrentUnits model) {
+    return CurrentWeatherUnitsEntity(
+      temperature: model.temperature2m,
+      relativeHumidity: model.relativeHumidity2m,
+      apparentTemperature: model.apparentTemperature,
+      windSpeed: model.windSpeed10m,
+    );
   }
 }
 
@@ -82,29 +109,6 @@ class CurrentWeatherInfoEntity {
       isDay: model.isDay,
       precipitation: model.precipitation,
       weatherCode: model.weatherCode,
-      windSpeed: model.windSpeed10m,
-    );
-  }
-}
-
-class CurrentWeatherUnitsEntity {
-  final String temperature;
-  final String relativeHumidity;
-  final String apparentTemperature;
-  final String windSpeed;
-
-  CurrentWeatherUnitsEntity({
-    required this.temperature,
-    required this.relativeHumidity,
-    required this.apparentTemperature,
-    required this.windSpeed,
-  });
-
-  factory CurrentWeatherUnitsEntity.fromModel(CurrentUnits model) {
-    return CurrentWeatherUnitsEntity(
-      temperature: model.temperature2m,
-      relativeHumidity: model.relativeHumidity2m,
-      apparentTemperature: model.apparentTemperature,
       windSpeed: model.windSpeed10m,
     );
   }

@@ -12,58 +12,49 @@ class HomeTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Weather App',
-          style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.all(15),
+          child: Text(
+            ' Weather At  :  ${context.select((WeatherBloc bloc) => bloc.state.singleObject?.cityName ?? 'Unknown')}',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: colorScheme.onSurface,
+            ),
+          ),
         ),
-        backgroundColor: colorScheme.surface,
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.all(15),
-            child: Text(
-              ' Weather At  :  ${context.select((WeatherBloc bloc) => bloc.state.singleObject?.cityName ?? 'Unknown')}',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: colorScheme.onSurface,
-              ),
-            ),
+        SingleChildScrollView(
+          child: BlocBuilder<WeatherBloc, WeatherState>(
+            builder: (context, state) {
+              switch (state.status) {
+                case WeatherStatus.initial:
+                  return const Center(child: Text('Please wait...'));
+                case WeatherStatus.loading:
+                  return const Center(child: CircularProgressIndicator());
+                case WeatherStatus.loaded:
+                  final weatherEntity = state.singleObject;
+                  return Center(
+                    child: WeatherCard(
+                      weather: weatherEntity!,
+                      onSavedClick: () {
+                        context.read<WeatherBloc>().add(
+                          ChangeSavedWeatherEvent(weatherEntity),
+                        );
+                      },
+                    ),
+                  );
+                case WeatherStatus.error:
+                  return Center(
+                    child: Text(state.errorMessage ?? 'An error occurred'),
+                  );
+              }
+            },
           ),
-          SingleChildScrollView(
-            child: BlocBuilder<WeatherBloc, WeatherState>(
-              builder: (context, state) {
-                switch (state.status) {
-                  case WeatherStatus.initial:
-                    return const Center(child: Text('Please wait...'));
-                  case WeatherStatus.loading:
-                    return const Center(child: CircularProgressIndicator());
-                  case WeatherStatus.loaded:
-                    final weatherEntity = state.singleObject;
-                    return Center(
-                      child: WeatherCard(
-                        weather: weatherEntity!,
-                        onSavedClick: () {
-                          context.read<WeatherBloc>().add(
-                            ChangeSavedWeatherEvent(weatherEntity),
-                          );
-                        },
-                      ),
-                    );
-                  case WeatherStatus.error:
-                    return Center(
-                      child: Text(state.errorMessage ?? 'An error occurred'),
-                    );
-                }
-              },
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
 
     // if (state.status == WeatherStatus.loading) {

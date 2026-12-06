@@ -1,3 +1,4 @@
+import 'package:coin_live_tracker/fetures/weather/data/datasources/weather_endpoints.dart';
 import 'package:coin_live_tracker/fetures/weather/domain/entities/current_weather.dart';
 
 abstract class WeatherEvent {}
@@ -16,3 +17,13 @@ class ChangeTabEvent extends WeatherEvent {
 
   ChangeTabEvent(this.index);
 }
+
+class SubscribeToStreamEvent extends WeatherEvent {
+  final List<String> cities;
+  SubscribeToStreamEvent({this.cities = WeatherEndpoints.allEgypt});
+}
+
+class ConnectToLiveMatchesEvent extends WeatherEvent {}
+
+// Stop receiving live matches
+class DisconnectFromLiveMatchesEvent extends WeatherEvent {}
