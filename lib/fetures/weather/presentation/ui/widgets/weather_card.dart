@@ -2,11 +2,6 @@ import 'package:coin_live_tracker/fetures/weather/domain/entities/current_weathe
 import 'package:coin_live_tracker/fetures/weather/presentation/ui/widgets/background_animation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
-
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
 enum WeatherCondition { sunny, rainy, cloudy }
 
 class WeatherCard extends StatelessWidget {
@@ -33,23 +28,19 @@ class WeatherCard extends StatelessWidget {
     final condition = _getWeatherCondition(current.temperature);
 
     late final String background;
-    late final IconData weatherIcon;
     late final String conditionName;
 
     switch (condition) {
       case WeatherCondition.sunny:
         background = 'lib/assets/ic_sunny.jpg';
-        weatherIcon = Icons.wb_sunny_rounded;
         conditionName = 'Sunny';
 
       case WeatherCondition.rainy:
         background = 'lib/assets/ic_rainy.jpg';
-        weatherIcon = Icons.water_drop_rounded;
         conditionName = 'Rainy';
 
       case WeatherCondition.cloudy:
         background = 'lib/assets/ic_cloudy.jpg';
-        weatherIcon = Icons.cloud_rounded;
         conditionName = 'Cloudy';
     }
 

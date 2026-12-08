@@ -1,4 +1,3 @@
-import 'package:coin_live_tracker/core/utils/responsive.dart';
 import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather/weather_bloc.dart';
 import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather/weather_event.dart';
 import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather/weather_state.dart';

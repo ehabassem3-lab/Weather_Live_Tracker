@@ -1,14 +1,11 @@
 import 'dart:async';
 
-import 'package:coin_live_tracker/core/error/failure.dart';
 import 'package:coin_live_tracker/core/usecase/use_case.dart';
-import 'package:coin_live_tracker/fetures/weather/data/model/stream_matches.dart';
 import 'package:coin_live_tracker/fetures/weather/domain/entities/current_weather.dart';
 import 'package:coin_live_tracker/fetures/weather/domain/usecase/get_all_weather_usecase.dart';
 import 'package:coin_live_tracker/fetures/weather/domain/usecase/get_initail_wather_usecase.dart';
 import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather/weather_event.dart';
 import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather/weather_state.dart';
-import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocoding/geocoding.dart';
 
