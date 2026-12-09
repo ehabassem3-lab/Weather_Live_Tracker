@@ -1,6 +1,8 @@
 import 'dart:ui' show FontFeature;
 
 import 'package:coin_live_tracker/core/di/injection_container.dart';
+// Adjust this path to wherever AppTheme lives in your project.
+import 'package:coin_live_tracker/core/theme/app_theme.dart';
 import 'package:coin_live_tracker/fetures/weather/domain/entities/finance.dart';
 import 'package:coin_live_tracker/fetures/weather/presentation/bolc/finance/finance_bloc.dart';
 import 'package:coin_live_tracker/fetures/weather/presentation/bolc/finance/finance_event.dart';
@@ -33,32 +35,6 @@ class FinanceView extends StatelessWidget {
             state.connectionStatus == ConnectionStatus.connecting;
 
         return Scaffold(
-          appBar: AppBar(
-            backgroundColor: theme.scaffoldBackgroundColor,
-            surfaceTintColor: Colors.transparent,
-            scrolledUnderElevation: 0,
-            centerTitle: false,
-            title: Text(
-              'Live Markets',
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            actions: [
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: IconButton.filledTonal(
-                  tooltip: 'Refresh',
-                  onPressed: isConnecting
-                      ? null
-                      : () => context.read<FinanceBloc>().add(
-                          const WatchCurrenciesEvent(),
-                        ),
-                  icon: const Icon(Icons.refresh_rounded),
-                ),
-              ),
-            ],
-          ),
           body: Column(
             children: [
               _ConnectionCard(state: state),
@@ -120,7 +96,7 @@ class _ConnectionCard extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [colors.primary, colors.secondary],
+          colors: [colors.tertiary, colors.primary, colors.secondary],
         ),
         borderRadius: BorderRadius.circular(28),
       ),
@@ -221,13 +197,13 @@ class _ForexCardState extends State<_ForexCard>
 
     final pair = forex.symbol.replaceFirst('OANDA:', '').replaceAll('_', '/');
     final base = pair.split('/').first;
-    final time = DateTime.fromMillisecondsSinceEpoch(
-      forex.timestamp,
-    ).toString().substring(11, 19);
+    final time = DateTime.fromMillisecondsSinceEpoch(forex.timestamp)
+        .toString()
+        .substring(11, 19);
 
     final (trendColor, trendIcon) = switch (_direction) {
-      1 => (colors.secondary, Icons.arrow_upward_rounded),
-      -1 => (colors.error, Icons.arrow_downward_rounded),
+      1 => (AppTheme.gain(context), Icons.arrow_upward_rounded),
+      -1 => (AppTheme.loss(context), Icons.arrow_downward_rounded),
       _ => (colors.onSurfaceVariant, Icons.remove_rounded),
     };
 
@@ -284,7 +260,11 @@ class _ForexCardState extends State<_ForexCard>
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [colors.primary, colors.secondary],
+                        colors: [
+                          colors.tertiary,
+                          colors.primary,
+                          colors.secondary,
+                        ],
                       ),
                       borderRadius: BorderRadius.circular(22),
                     ),
@@ -362,9 +342,7 @@ class _ForexCardState extends State<_ForexCard>
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.bottomLeft,
                       child: Text(
-                        forex.price.toStringAsFixed(
-                          forex.price >= 100 ? 3 : 5,
-                        ),
+                        forex.price.toStringAsFixed(forex.price >= 100 ? 3 : 5),
                         style: theme.textTheme.displaySmall?.copyWith(
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.5,
@@ -438,10 +416,7 @@ class _SparklinePainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            color.withValues(alpha: 0.25),
-            color.withValues(alpha: 0),
-          ],
+          colors: [color.withValues(alpha: 0.25), color.withValues(alpha: 0)],
         ).createShader(Offset.zero & size),
     );
     canvas.drawPath(
@@ -459,9 +434,8 @@ class _SparklinePainter extends CustomPainter {
   bool shouldRepaint(_SparklinePainter oldDelegate) =>
       color != oldDelegate.color ||
       points.length != oldDelegate.points.length ||
-      Iterable<int>.generate(
-        points.length,
-      ).any((i) => points[i] != oldDelegate.points[i]);
+      Iterable<int>.generate(points.length)
+          .any((i) => points[i] != oldDelegate.points[i]);
 }
 
 class _EmptyState extends StatelessWidget {
@@ -578,9 +552,7 @@ class _ConnectionButton extends StatelessWidget {
                 dimension: 18,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : Icon(
-                isConnected ? Icons.stop_rounded : Icons.play_arrow_rounded,
-              ),
+            : Icon(isConnected ? Icons.stop_rounded : Icons.play_arrow_rounded),
         label: Text(
           isConnecting
               ? 'Connecting...'

@@ -15,17 +15,7 @@ class HomeTab extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: EdgeInsets.all(15),
-          child: Text(
-            ' Weather At  :  ${context.select((WeatherBloc bloc) => bloc.state.singleObject?.cityName ?? 'Unknown')}',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: colorScheme.onSurface,
-            ),
-          ),
-        ),
+        Padding(padding: EdgeInsets.all(15)),
         SingleChildScrollView(
           child: BlocBuilder<WeatherBloc, WeatherState>(
             builder: (context, state) {

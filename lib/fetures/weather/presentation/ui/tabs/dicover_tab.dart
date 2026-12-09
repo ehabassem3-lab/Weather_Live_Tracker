@@ -17,7 +17,6 @@ class DiscoverTab extends StatelessWidget {
             WeatherStatus.initial => CircularProgressIndicator(),
             WeatherStatus.loading => CircularProgressIndicator(),
             WeatherStatus.loaded => ListView.separated(
-              padding: const EdgeInsets.all(16),
               itemCount: state.assets.length,
               separatorBuilder: (context, index) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
